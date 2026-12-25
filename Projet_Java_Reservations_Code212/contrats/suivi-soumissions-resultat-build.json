@@ -1,0 +1,70 @@
+{
+  "consumer": {
+    "name": "suivi-soumissions"
+  },
+  "interactions": [
+    {
+      "description": "la lecture du r\u00E9sultat du build 2",
+      "providerStates": [
+        {
+          "name": "le build 2 est termin\u00E9"
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/builds/2"
+      },
+      "response": {
+        "body": {
+          "buildNumber": 2,
+          "commit": "2222222222222222222222222222222222222222",
+          "passed": true
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "matchingRules": {
+          "body": {
+            "$.buildNumber": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "integer"
+                }
+              ]
+            },
+            "$.commit": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "[0-9a-f]{40}"
+                }
+              ]
+            },
+            "$.passed": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          }
+        },
+        "status": 200
+      }
+    }
+  ],
+  "metadata": {
+    "pact-jvm": {
+      "version": "4.7.7"
+    },
+    "pactSpecification": {
+      "version": "3.0.0"
+    }
+  },
+  "provider": {
+    "name": "resultat-build"
+  }
+}
