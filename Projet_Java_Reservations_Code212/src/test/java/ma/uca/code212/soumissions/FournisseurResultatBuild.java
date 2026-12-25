@@ -41,7 +41,6 @@ final class FournisseurResultatBuild implements AutoCloseable {
 
     private static String versJson(ResultatBuild resultat) {
         return "{"
-            + "\"commit\":\"" + resultat.commit() + "\","
             + "\"buildNumber\":" + resultat.buildNumber() + ","
             + "\"passed\":" + resultat.passed()
             + "}";
