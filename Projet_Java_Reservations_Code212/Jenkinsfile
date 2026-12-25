@@ -3,18 +3,29 @@ pipeline {
 
     options {
         skipDefaultCheckout()
+        timestamps()
     }
 
     stages {
         stage('Checkout') {
             steps {
                 checkout scm
+                // SHA réellement construit : c'est lui qui identifie la soumission.
+                sh 'git rev-parse HEAD'
             }
         }
 
         stage('Vérification Maven') {
             steps {
-                sh 'mvn -B clean verify'
+                // Le pom.xml n'est pas à la racine du dépôt.
+                dir('Projet_Java_Reservations_Code212') {
+                    sh 'mvn -B clean verify'
+                }
+            }
+            post {
+                always {
+                    junit 'Projet_Java_Reservations_Code212/target/surefire-reports/TEST-*.xml'
+                }
             }
         }
     }
