@@ -4,6 +4,8 @@ pipeline {
     options {
         skipDefaultCheckout()
         timestamps()
+        // Deux builds simultanés se partageraient Docker et les mêmes ressources.
+        disableConcurrentBuilds()
     }
 
     stages {
@@ -19,13 +21,21 @@ pipeline {
             steps {
                 // Le pom.xml n'est pas à la racine du dépôt.
                 dir('Projet_Java_Reservations_Code212') {
-                    sh 'mvn -B clean verify'
+                    // Tests unitaires, puis tests PostgreSQL : Docker doit être démarré.
+                    sh './mvnw -B clean verify'
                 }
             }
             post {
                 always {
-                    junit 'Projet_Java_Reservations_Code212/target/surefire-reports/TEST-*.xml'
+                    junit 'Projet_Java_Reservations_Code212/target/surefire-reports/TEST-*.xml, Projet_Java_Reservations_Code212/target/failsafe-reports/TEST-*.xml'
                 }
+            }
+        }
+
+        // Exécutée seulement si toutes les étapes précédentes ont réussi.
+        stage('Livraison du JAR') {
+            steps {
+                archiveArtifacts artifacts: 'Projet_Java_Reservations_Code212/target/reservations-*.jar', fingerprint: true
             }
         }
     }
