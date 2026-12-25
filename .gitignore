@@ -1,0 +1,10 @@
+# Fichiers du système et de Word
+.DS_Store
+~$*
+
+# Configuration locale de l'IDE
+.idea/
+*.iml
+
+# Résultats de build
+target/
