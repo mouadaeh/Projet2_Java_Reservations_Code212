@@ -32,6 +32,23 @@ pipeline {
             }
         }
 
+        stage('Contrat Pact') {
+            steps {
+                dir('Projet_Java_Reservations_Code212') {
+                    // Le contrat vient d'être régénéré : il doit être identique à celui du dépôt.
+                    sh 'git diff --exit-code -- contrats'
+                    // Le fournisseur doit respecter ce contrat, sinon rien n'est livré.
+                    sh './mvnw -B test-compile surefire:test@contrat-pact'
+                }
+            }
+            post {
+                always {
+                    junit allowEmptyResults: true, testResults: 'Projet_Java_Reservations_Code212/target/pact-reports/TEST-*.xml'
+                    archiveArtifacts artifacts: 'Projet_Java_Reservations_Code212/contrats/*.json', allowEmptyArchive: true
+                }
+            }
+        }
+
         // Exécutée seulement si toutes les étapes précédentes ont réussi.
         stage('Livraison du JAR') {
             steps {

@@ -2,3 +2,5 @@
 mvnw text eol=lf
 *.sh text eol=lf
 *.cmd text eol=crlf
+# Contrat Pact généré : mêmes fins de ligne sous Windows et Linux.
+*.json text eol=lf
