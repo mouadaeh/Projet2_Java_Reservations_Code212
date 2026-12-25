@@ -1,0 +1,4 @@
+# Les scripts Unix doivent garder des fins de ligne LF pour l'agent Jenkins Linux.
+mvnw text eol=lf
+*.sh text eol=lf
+*.cmd text eol=crlf
