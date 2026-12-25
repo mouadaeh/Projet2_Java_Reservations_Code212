@@ -1,7 +1,7 @@
 -- Une ligne par version soumise : V1, V2 et V3 sont conservées séparément.
 CREATE TABLE soumission (
     id       BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    projet   TEXTE    NOT NULL,
+    projet   TEXT    NOT NULL,
     revision TEXT    NOT NULL,
     sha      TEXT    NOT NULL,
     statut   TEXT    NOT NULL,
