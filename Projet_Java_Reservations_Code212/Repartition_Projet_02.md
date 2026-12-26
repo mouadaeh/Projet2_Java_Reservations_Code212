@@ -10,11 +10,11 @@
 
 | Étape | Sujet | Responsable | Dépend de | Points | État |
 |---|---|---|---|---|---|
-| Socle | États, suivi des versions, `Jenkinsfile` | Mouad | - | 4 (workflow) | En cours |
+| Socle | États, suivi des versions, `Jenkinsfile` | Mouad | - | 4 (workflow) | Fait |
 | 01 | Mettre en place Jenkins, persister et tester avec PostgreSQL | Btissam | Socle | 2 | À faire |
 | 02 | Vérifier le contrat du résultat de build | Btissam | Socle | 2 | À faire |
 | 03 | Contrôler la provenance de l'image | Hanane | 01 et 02 pour l'intégration | 2 | Fait |
-| 04 | Déployer et restaurer avec GitOps | Mouad | 03 | 2 | À faire |
+| 04 | Déployer et restaurer avec GitOps | Mouad | 03 | 2 | Fait |
 | 05 | Bloquer une version dégradée | Soufian | 03 | 2 | À faire |
 | 06 | Mesurer le délai et la fréquence | Soufian | Campagne finale | 2 | À faire |
 | Rapport | PDF, captures, README | Hanane assemble, chacun rédige ses chantiers | Tout | 4 | À faire |
@@ -55,7 +55,7 @@ VERIFYING -> VERIFIED -> DEPLOYING -> READY -> Product Label
 ```
 
 **Reste à faire (Mouad)**
-- [ ] Commiter et pousser le socle, pour que Btissam puisse commencer.
+- [x] Commiter et pousser le socle, pour que Btissam puisse commencer.
 
 **Terminé quand :** le socle est sur GitHub, ses tests passent et la démonstration affiche le parcours V1/V2.
 
@@ -127,10 +127,10 @@ VERIFYING -> VERIFIED -> DEPLOYING -> READY -> Product Label
 
 **But :** déployer par Git et revenir à la version précédente de façon reproductible.
 
-- [ ] Écrire les manifestes dans `deploy/recette/` : Deployment, Service, sondes sur `/health`, image déclarée par digest (`image@sha256:...`).
-- [ ] Changer le digest dans une PR, fusionnée seulement après la vérification du 03.
-- [ ] Déployer, puis relever la révision Git de configuration, le digest réellement lancé et la réponse de `/health`.
-- [ ] Remettre le digest précédent par `git revert`, redéployer, refaire les mêmes relevés.
+- [x] Écrire les manifestes dans `deploy/recette/` : Deployment, Service, sondes sur `/health`, image déclarée par digest (`image@sha256:...`).
+- [x] Changer le digest dans une PR, fusionnée seulement après la vérification du 03.
+- [x] Déployer, puis relever la révision Git de configuration, le digest réellement lancé et la réponse de `/health`.
+- [x] Remettre le digest précédent par `git revert`, redéployer, refaire les mêmes relevés.
 
 | Mode | Contenu |
 |---|---|
