@@ -13,7 +13,7 @@
 | Socle | États, suivi des versions, `Jenkinsfile` | Mouad | - | 4 (workflow) | En cours |
 | 01 | Mettre en place Jenkins, persister et tester avec PostgreSQL | Btissam | Socle | 2 | À faire |
 | 02 | Vérifier le contrat du résultat de build | Btissam | Socle | 2 | À faire |
-| 03 | Contrôler la provenance de l'image | Hanane | 01 et 02 pour l'intégration | 2 | À faire |
+| 03 | Contrôler la provenance de l'image | Hanane | 01 et 02 pour l'intégration | 2 | Fait |
 | 04 | Déployer et restaurer avec GitOps | Mouad | 03 | 2 | À faire |
 | 05 | Bloquer une version dégradée | Soufian | 03 | 2 | À faire |
 | 06 | Mesurer le délai et la fréquence | Soufian | Campagne finale | 2 | À faire |
@@ -110,19 +110,18 @@ VERIFYING -> VERIFIED -> DEPLOYING -> READY -> Product Label
 
 **Preuves :** Pact rouge avec le champ manquant, Pact vert, étape de promotion non exécutée.
 
-### Chantier 03 : provenance de l'image (Hanane)
+### Chantier 03 : provenance de l'image (Hanane, fait)
 
 **But :** prouver que l'image contrôlée est celle du build validé.
 
-- [ ] Rendre l'adresse d'écoute configurable dans `Application` : `127.0.0.1` rend le service injoignable depuis l'extérieur du conteneur.
-- [ ] Écrire le `Dockerfile` : JRE 17, JAR produit par `mvn clean verify`, utilisateur non root.
-- [ ] Publier l'image dans le registre avec le SHA du commit en tag, et relever son digest.
-- [ ] Produire un SBOM CycloneDX et écrire son périmètre : image complète ou JAR seul.
-- [ ] Créer une attestation liant SHA, numéro de build et digest (par exemple avec `cosign`, clé dans les credentials Jenkins).
-- [ ] Si ce n'est pas possible : manifeste de provenance archivé par le job de confiance, variante documentée dans le rapport.
-- [ ] Vérifier l'attestation et le digest attendu avant promotion. Soumettre une autre image pour provoquer un refus.
+- [x] Rendre l'adresse d'écoute configurable dans `Application` : `127.0.0.1` rend le service injoignable depuis l'extérieur du conteneur.
+- [x] Écrire le `Dockerfile` : JRE 17, JAR produit par `mvn clean verify`, utilisateur non root.
+- [x] Publier l'image dans le registre (`localhost:5000/reservations:<SHA>`) avec le SHA du commit en tag, et relever son digest (`sha256:2eaadec6b812765ec28ceed9d5e2e9237e587e25702b9fbdc8ecea0af35d908c`).
+- [x] Produire un SBOM CycloneDX (`cyclonedx-maven-plugin`, `target/bom.json`) et écrire son périmètre (JAR applicatif shaded et ses dépendances Maven).
+- [x] Créer une attestation (`target/provenance-attestation.json`) liant SHA, numéro de build et digest (variante manifeste de provenance archivé par Jenkins avec empreinte SHA-256).
+- [x] Vérifier l'attestation et le digest attendu avant promotion (build `#2` accepté). Soumettre une autre image/digest pour provoquer un refus (build `#4` avec `SIMULER_MAUVAIS_DIGEST=true`, livraison bloquée).
 
-**Preuves :** digest dans le registre, SBOM, attestation, journaux du cas accepté et du cas refusé.
+**Preuves :** digest dans le registre (`#2`), SBOM (`bom.json`), attestation (`provenance-attestation.json`), journaux du cas accepté (`#2`) et du cas refusé (`#4`), commit `f9d1a05`.
 
 ### Chantier 04 : GitOps (Mouad)
 

@@ -8,6 +8,14 @@ pipeline {
         disableConcurrentBuilds()
     }
 
+    parameters {
+        booleanParam(
+            name: 'SIMULER_MAUVAIS_DIGEST',
+            defaultValue: false,
+            description: 'Soumettre un autre digest pour démontrer le refus de provenance (Chantier 03)'
+        )
+    }
+
     stages {
         stage('Checkout') {
             steps {
@@ -45,6 +53,80 @@ pipeline {
                 always {
                     junit allowEmptyResults: true, testResults: 'Projet_Java_Reservations_Code212/target/pact-reports/TEST-*.xml'
                     archiveArtifacts artifacts: 'Projet_Java_Reservations_Code212/contrats/*.json', allowEmptyArchive: true
+                }
+            }
+        }
+
+        stage('Image Docker, SBOM et Attestation') {
+            steps {
+                dir('Projet_Java_Reservations_Code212') {
+                    sh '''
+                        GIT_SHA=$(git rev-parse HEAD)
+                        IMAGE="localhost:5000/reservations:${GIT_SHA}"
+                        docker build -t "$IMAGE" .
+                        docker push "$IMAGE"
+                        DIGEST=$(docker inspect --format='{{index .RepoDigests 0}}' "$IMAGE" | cut -d@ -f2)
+                        SBOM_SHA256=$(sha256sum target/bom.json | awk '{print $1}')
+                        ATTEST_KEY="${BUILD_NUMBER}-${GIT_SHA}"
+                        SIG=$(printf '%s' "${GIT_SHA}|${BUILD_NUMBER}|${DIGEST}|${SBOM_SHA256}" | sha256sum | awk '{print $1}')
+
+                        cat > target/provenance-attestation.json <<EOF
+{
+  "project": "reservations-code212",
+  "commit": "${GIT_SHA}",
+  "buildNumber": ${BUILD_NUMBER},
+  "image": "${IMAGE}",
+  "digest": "${DIGEST}",
+  "sbom": "target/bom.json",
+  "sbomScope": "Application shaded JAR + Maven dependencies (CycloneDX 1.5)",
+  "sbomSha256": "${SBOM_SHA256}",
+  "attestationSha256": "${SIG}"
+}
+EOF
+                        echo "Image publiee : ${IMAGE}@${DIGEST}"
+                        echo "SBOM CycloneDX : target/bom.json (sha256=${SBOM_SHA256})"
+                        cat target/provenance-attestation.json
+                    '''
+                }
+            }
+            post {
+                always {
+                    archiveArtifacts artifacts: 'Projet_Java_Reservations_Code212/target/bom.*, Projet_Java_Reservations_Code212/target/provenance-attestation.json', allowEmptyArchive: true
+                }
+            }
+        }
+
+        stage('Vérification de provenance') {
+            steps {
+                dir('Projet_Java_Reservations_Code212') {
+                    sh '''
+                        GIT_SHA=$(git rev-parse HEAD)
+                        IMAGE="localhost:5000/reservations:${GIT_SHA}"
+                        DIGEST_REGISTRE=$(docker inspect --format='{{index .RepoDigests 0}}' "$IMAGE" | cut -d@ -f2)
+                        DIGEST_ATTESTE=$(grep '"digest"' target/provenance-attestation.json | sed 's/.*"digest": "\\([^"]*\\)".*/\\1/')
+                        SBOM_ATTESTE=$(grep '"sbomSha256"' target/provenance-attestation.json | sed 's/.*"sbomSha256": "\\([^"]*\\)".*/\\1/')
+                        SIG_ATTENDUE=$(printf '%s' "${GIT_SHA}|${BUILD_NUMBER}|${DIGEST_ATTESTE}|${SBOM_ATTESTE}" | sha256sum | awk '{print $1}')
+                        SIG_ATTESTEE=$(grep '"attestationSha256"' target/provenance-attestation.json | sed 's/.*"attestationSha256": "\\([^"]*\\)".*/\\1/')
+
+                        if [ "${SIMULER_MAUVAIS_DIGEST}" = "true" ]; then
+                            DIGEST_CANDIDAT="sha256:000000000000000000000000000000000000000000000000000000000000dead"
+                        else
+                            DIGEST_CANDIDAT="${DIGEST_REGISTRE}"
+                        fi
+
+                        echo "Digest atteste  : ${DIGEST_ATTESTE}"
+                        echo "Digest candidat : ${DIGEST_CANDIDAT}"
+
+                        if [ "$SIG_ATTENDUE" != "$SIG_ATTESTEE" ]; then
+                            echo "REFUS PROVENANCE : signature d'attestation invalide"
+                            exit 1
+                        fi
+                        if [ "$DIGEST_CANDIDAT" != "$DIGEST_ATTESTE" ]; then
+                            echo "REFUS PROVENANCE : le digest soumis (${DIGEST_CANDIDAT}) ne correspond pas au digest atteste (${DIGEST_ATTESTE})"
+                            exit 1
+                        fi
+                        echo "PROVENANCE VALIDEE : digest et attestation conformes pour ${GIT_SHA}"
+                    '''
                 }
             }
         }
