@@ -35,6 +35,7 @@ public final class Application {
         });
         serveur.start();
         System.out.println("Code 212 : http://" + host + ":" + serveur.getAddress().getPort());
+        System.out.println("Version : V2");
     }
 
     private static void repondre(HttpExchange exchange, String route, String contenu)
