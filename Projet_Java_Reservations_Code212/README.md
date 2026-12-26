@@ -53,3 +53,33 @@ La commande `SuiviSoumissions` enregistre les versions dans PostgreSQL. La conne
 ```sh
 java -cp target/reservations-1.0.0.jar ma.uca.code212.soumissions.SuiviSoumissions
 ```
+
+## Recette GitOps
+
+L'image à déployer est déclarée par son digest dans `deploy/recette/deployment.yaml`. Sans cluster, `deployer.sh` lit ce digest, lance le conteneur et vérifie `/health`.
+
+Prérequis : Docker, Git, `curl` et un registre local :
+
+```sh
+docker run -d --name registry --restart unless-stopped \
+  -p 127.0.0.1:5000:5000 -v registry-data:/var/lib/registry registry:2
+```
+
+Le registre est propre à chaque machine. Sur un nouveau poste, lancez d'abord le pipeline Jenkins, puis reportez dans le manifeste le digest affiché sur la ligne `Image publiee`.
+
+Déployer la version déclarée dans Git :
+
+```sh
+bash deploy/recette/deployer.sh
+```
+
+L'application répond sur `http://localhost:8088`. Chaque déploiement ajoute un relevé dans `deploy/recette/releves.txt`.
+
+Changer de version : modifiez le digest dans une pull request, fusionnez-la après la validation de la provenance, puis relancez le script.
+
+Revenir à la version précédente :
+
+```sh
+git revert --no-edit <commit qui a changé le digest>
+bash deploy/recette/deployer.sh
+```
