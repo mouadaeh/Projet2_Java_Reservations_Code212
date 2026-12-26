@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reservations
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: reservations }
+  template:
+    metadata:
+      labels: { app: reservations }
+    spec:
+      containers:
+        - name: reservations
+          image: localhost:5000/reservations@sha256:b64dd4a182df5a3c0d138f45e94caccc8c0093a90a706800935392a1bb635744
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet: { path: /health, port: 8080 }
+          livenessProbe:
+            httpGet: { path: /health, port: 8080 }
+            initialDelaySeconds: 15
