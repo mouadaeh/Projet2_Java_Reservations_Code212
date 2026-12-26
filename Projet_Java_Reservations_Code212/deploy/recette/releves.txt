@@ -1,0 +1,18 @@
+Date     : 2026-12-26T17:13:26+00:00
+Révision : 7f0c7d6060c4e406b3f06b614831a64930429426
+Voulu    : localhost:5000/reservations@sha256:b64dd4a182df5a3c0d138f45e94caccc8c0093a90a706800935392a1bb635744
+Lancé    : localhost:5000/reservations@sha256:b64dd4a182df5a3c0d138f45e94caccc8c0093a90a706800935392a1bb635744
+Health   : ok
+---
+Date     : 2026-12-26T18:17:59+00:00
+Révision : 4621777c47c8606bd328974ebd17b7b2fee1c8e0
+Voulu    : localhost:5000/reservations@sha256:eb6831525b4cfb826f2bc6734636e0668500f7d747493d087e7479ac45d1a76b
+Lancé    : localhost:5000/reservations@sha256:eb6831525b4cfb826f2bc6734636e0668500f7d747493d087e7479ac45d1a76b
+Health   : ok
+---
+Date     : 2026-12-26T18:21:09+00:00
+Révision : 4f06e9e915073362da2937cd6c813cb2056bde80
+Voulu    : localhost:5000/reservations@sha256:b64dd4a182df5a3c0d138f45e94caccc8c0093a90a706800935392a1bb635744
+Lancé    : localhost:5000/reservations@sha256:b64dd4a182df5a3c0d138f45e94caccc8c0093a90a706800935392a1bb635744
+Health   : ok
+---
