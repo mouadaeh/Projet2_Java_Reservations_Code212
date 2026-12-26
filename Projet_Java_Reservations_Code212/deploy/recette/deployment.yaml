@@ -12,7 +12,7 @@ spec:
     spec:
       containers:
         - name: reservations
-          image: localhost:5000/reservations@sha256:eb6831525b4cfb826f2bc6734636e0668500f7d747493d087e7479ac45d1a76b
+          image: localhost:5000/reservations@sha256:b64dd4a182df5a3c0d138f45e94caccc8c0093a90a706800935392a1bb635744
           ports:
             - containerPort: 8080
           readinessProbe:
