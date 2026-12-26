@@ -1,0 +1,42 @@
+diff --git a/Projet_Java_Reservations_Code212/src/main/java/ma/uca/code212/Application.java b/Projet_Java_Reservations_Code212/src/main/java/ma/uca/code212/Application.java
+index 2a75715..42f44ab 100644
+--- a/Projet_Java_Reservations_Code212/src/main/java/ma/uca/code212/Application.java
++++ b/Projet_Java_Reservations_Code212/src/main/java/ma/uca/code212/Application.java
+@@ -6,6 +6,7 @@ import java.io.IOException;
+ import java.net.InetSocketAddress;
+ import java.nio.charset.StandardCharsets;
+ import java.time.LocalDateTime;
++import java.util.concurrent.Executors;
+ import java.util.stream.Collectors;
+ 
+ public final class Application {
+@@ -21,6 +22,7 @@ public final class Application {
+         var serveur = HttpServer.create(new InetSocketAddress(host, port), 0);
+         serveur.createContext("/health", exchange -> repondre(exchange, "/health", "ok\n"));
+         serveur.createContext("/materiels", exchange -> {
++            ralentir();
+             var catalogue = service.catalogue().entrySet().stream()
+                 .sorted(java.util.Map.Entry.comparingByKey())
+                 .map(entree -> entree.getKey() + " " + entree.getValue())
+@@ -33,9 +35,20 @@ public final class Application {
+                 .collect(Collectors.joining("\n", "", "\n"));
+             repondre(exchange, "/reservations", liste);
+         });
++        // Sans file d'attente : on mesure le ralentissement, pas la saturation.
++        serveur.setExecutor(Executors.newFixedThreadPool(16));
+         serveur.start();
+         System.out.println("Code 212 : http://" + host + ":" + serveur.getAddress().getPort());
+-        System.out.println("Version : V2");
++        System.out.println("Version : V3 (ralentie, démonstration)");
++    }
++
++    /** Défaut volontaire du chantier 05 : /health reste rapide, /materiels devient lent. */
++    private static void ralentir() {
++        try {
++            Thread.sleep(300);
++        } catch (InterruptedException erreur) {
++            Thread.currentThread().interrupt();
++        }
+     }
+ 
+     private static void repondre(HttpExchange exchange, String route, String contenu)
