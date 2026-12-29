@@ -1,0 +1,12 @@
+Date      : 2026-12-26T20:52:22Z
+Mode      : ESSAI (sans valeur de preuve), simulation locale sans cluster (deux conteneurs)
+Règle Git : règle non vérifiée dans Git
+Image stable    : reservations-local:e6633a6
+Image candidate : reservations-local:309c7e4
+Règle     : p95 de /materiels < 200 ms, erreurs <= 1 %, 60 s à 10 requêtes/s, minimum 300 requêtes
+Stable    : 600 requêtes, médiane 6.0 ms, p95 12.3 ms, erreurs 0.0 %
+Candidate : 600 requêtes, médiane 306.7 ms, p95 312.5 ms, erreurs 0.0 %
+Décision  : REJETEE
+Motif     : la version candidate dépasse la limite de latence ou d'erreurs
+Action    : candidate arrêtée
+Après     : stable répond sur /health et répond sur /materiels ; candidate ne répond pas
