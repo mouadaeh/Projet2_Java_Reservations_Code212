@@ -3,7 +3,7 @@
 | Fichier | Contenu |
 |---|---|
 | `evenements-exemple.csv` | Exemple **reconstitué** : le CSV de l'énoncé n'était pas dans le ZIP reçu. Dates, SHA et digest fictifs |
-| `evenements-chantier04.csv` | Événements **réels** de la V2 du chantier 04, sans le build Jenkins |
+| `evenements-chantier04.csv` | Événements **réels** des deux versions du chantier 04, sans l'heure de fin des builds |
 | `versions.csv` | À remplir : une ligne par version de la campagne finale |
 | `ExporterEvenements.java` | Construit le CSV depuis Git, Jenkins et les relevés de recette |
 | `CalculerLivraison.java` | Calcule le délai et la fréquence |
@@ -25,13 +25,13 @@ java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 CalculerLivraison.java evenem
 
 Résultat : 13 min 00 s pour V2, V1 exclue, 1 livraison par jour.
 
-## V2 du chantier 04
+## Versions du chantier 04
 
 ```sh
 java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 CalculerLivraison.java evenements-chantier04.csv 2026-12-26T00:00:00Z 2026-12-27T00:00:00Z
 ```
 
-Résultat : 6 min 56 s entre le commit `eb01026` et la recette. Le lien entre ce commit et le digest `eb683152…` est déduit de l'historique Git ; il reste à confirmer avec le build Jenkins. Avec une seule version, ce délai est un exemple, pas une tendance.
+Résultat : 3 h 21 min 25 s pour la première version, 6 min 56 s pour la seconde, 2 livraisons le 26/12/2026. Le retour à la première version n'est pas compté comme une livraison. Commits et recettes viennent de Git et de `releves.txt` ; les builds #4 et #5 viennent des journaux Jenkins du chantier 04. Avec deux versions, ces délais sont des exemples, pas une tendance.
 
 ## Campagne finale
 
