@@ -87,3 +87,7 @@ Revenir à la version précédente :
 git revert --no-edit <commit qui a changé le digest>
 bash deploy/recette/deployer.sh
 ```
+
+## Version dégradée
+
+`deploy/progressif/comparer.sh` compare la version stable à une candidate sous la même charge et arrête la candidate si elle dépasse le seuil. Règle, commandes et préparation de V3 : [deploy/progressif/README.md](deploy/progressif/README.md).
