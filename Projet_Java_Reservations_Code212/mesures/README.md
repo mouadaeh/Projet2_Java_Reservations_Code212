@@ -4,7 +4,8 @@
 |---|---|
 | `evenements-exemple.csv` | Exemple **reconstitué** : le CSV de l'énoncé n'était pas dans le ZIP reçu. Dates, SHA et digest fictifs |
 | `evenements-chantier04.csv` | Événements **réels** des deux versions du chantier 04, sans l'heure de fin des builds |
-| `versions.csv` | À remplir : une ligne par version de la campagne finale |
+| `versions.csv` | Une ligne par version de la campagne finale |
+| `evenements.csv` | Événements **réels** de la campagne finale, exportés le 31/12/2026 |
 | `ExporterEvenements.java` | Construit le CSV depuis Git, Jenkins et les relevés de recette |
 | `CalculerLivraison.java` | Calcule le délai et la fréquence |
 | `comparer-cache.sh`, `runs-cache.csv` | Comparaison avec et sans cache Maven |
@@ -47,6 +48,14 @@ Résultat : 3 h 21 min 25 s pour la première version, 6 min 56 s pour la second
 3. Lancer `CalculerLivraison.java` sur `evenements.csv` avec la période de la campagne.
 
 L'export est refusé si le build Jenkins n'a pas construit le SHA annoncé. Les recettes viennent de `deploy/recette/releves.txt`, les rejets des décisions officielles du chantier 05.
+
+### Résultat du 31/12/2026
+
+```sh
+java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 CalculerLivraison.java evenements.csv 2026-12-25T00:00:00Z 2027-01-01T00:00:00Z
+```
+
+V2 est la seule version livrée : délai de 6 min 56 s, soit 1 livraison en 7 jours (0,14 par jour). V1 (build #11, en échec) et V3 (build #9, rejetée au chantier 05) sont exclues du délai. V2 est la seconde version du chantier 04 : son délai s'arrête à sa première recette, le 26/12/2026, et le redéploiement du 31/12/2026 ne compte pas.
 
 ## Avant et après : cache Maven
 

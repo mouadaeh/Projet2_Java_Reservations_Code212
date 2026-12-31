@@ -16,3 +16,9 @@ Voulu    : localhost:5000/reservations@sha256:b64dd4a182df5a3c0d138f45e94caccc8c
 Lancé    : localhost:5000/reservations@sha256:b64dd4a182df5a3c0d138f45e94caccc8c0093a90a706800935392a1bb635744
 Health   : ok
 ---
+Date     : 2026-12-31T13:19:04+00:00
+Révision : 3bd51cf4865b33f7d4810c00e83a91f06b56908e
+Voulu    : localhost:5000/reservations@sha256:eb6831525b4cfb826f2bc6734636e0668500f7d747493d087e7479ac45d1a76b
+Lancé    : localhost:5000/reservations@sha256:eb6831525b4cfb826f2bc6734636e0668500f7d747493d087e7479ac45d1a76b
+Health   : ok
+---

@@ -1,0 +1,12 @@
+Date      : 2026-12-31T13:20:32Z
+Mode      : OFFICIEL, simulation locale sans cluster (deux conteneurs)
+Règle Git : 624b9e0c969a717481382ca8aeb0d83ad3e957c8 du 2026-12-26T20:41:47Z
+Image stable    : localhost:5000/reservations@sha256:eb6831525b4cfb826f2bc6734636e0668500f7d747493d087e7479ac45d1a76b
+Image candidate : localhost:5000/reservations@sha256:af8418a979d8998d508704fb4b76cb0364d5b9078cb23e4a79f15242c19853dd
+Règle     : p95 de /materiels < 200 ms, erreurs <= 1 %, 60 s à 10 requêtes/s, minimum 300 requêtes
+Stable    : 600 requêtes, médiane 4.0 ms, p95 7.5 ms, erreurs 0.0 %
+Candidate : 600 requêtes, médiane 304.3 ms, p95 307.9 ms, erreurs 0.0 %
+Décision  : REJETEE
+Motif     : la version candidate dépasse la limite de latence ou d'erreurs
+Action    : candidate arrêtée
+Après     : stable répond sur /health et répond sur /materiels ; candidate ne répond pas
