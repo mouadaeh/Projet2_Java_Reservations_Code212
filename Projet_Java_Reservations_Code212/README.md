@@ -54,6 +54,10 @@ La commande `SuiviSoumissions` enregistre les versions dans PostgreSQL. La conne
 java -cp target/reservations-1.0.0.jar ma.uca.code212.soumissions.SuiviSoumissions
 ```
 
+## Délai et fréquence de livraison
+
+Le dossier `mesures/` contient l'export des événements, le calcul du délai commit-recette et la comparaison avec et sans cache Maven. Commandes et résultats : [mesures/README.md](mesures/README.md).
+
 ## Recette GitOps
 
 L'image à déployer est déclarée par son digest dans `deploy/recette/deployment.yaml`. Sans cluster, `deployer.sh` lit ce digest, lance le conteneur et vérifie `/health`.
